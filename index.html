@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenLeaf Organics — Farm-Fresh Delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --forest:    #0d2117;
+  --moss:      #1e4030;
+  --fern:      #2f6147;
+  --sage:      #7aaa8a;
+  --sprout:    #a8c5a0;
+  --fog:       #e8ede6;
+  --cream:     #f5f0e8;
+  --parchment: #faf7f2;
+  --gold:      #c8a96e;
+  --rust:      #b85c38;
+  --ink:       #1a1f18;
+  --muted:     #6b7568;
+  --white:     #ffffff;
+  --radius:    18px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--parchment);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── GRAIN TEXTURE ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ─── NAVIGATION ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 5%;
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  background: rgba(245,240,232,0.94);
+  backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.35rem;
+  color: var(--forest);
+  letter-spacing: -0.3px;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 0.55rem;
+}
+.nav-logo-icon {
+  width: 30px; height: 30px;
+  background: var(--fern);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-icon svg { width: 16px; height: 16px; }
+
+.nav-center {
+  display: flex; gap: 2.2rem; list-style: none;
+}
+.nav-center a {
+  text-decoration: none; color: var(--moss);
+  font-size: 0.875rem; font-weight: 500;
+  letter-spacing: 0.2px;
+  position: relative; padding-bottom: 2px;
+}
+.nav-center a::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--fern);
+  transition: width 0.3s ease;
+}
+.nav-center a:hover::after { width: 100%; }
+
+.nav-actions { display: flex; align-items: center; gap: 0.8rem; }
+.btn-ghost {
+  font-size: 0.875rem; font-weight: 500;
+  color: var(--moss); text-decoration: none;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.btn-ghost:hover { background: var(--fog); }
+
+.btn-pill {
+  font-size: 0.875rem; font-weight: 600;
+  color: var(--white); text-decoration: none;
+  padding: 0.6rem 1.4rem;
+  background: var(--fern);
+  border-radius: 100px;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.2px;
+}
+.btn-pill:hover { background: var(--moss); transform: translateY(-1px); }
+
+/* Mobile hamburger */
+.hamburger {
+  display: none; cursor: pointer;
+  flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--forest); border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 490;
+  background: var(--parchment);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2rem;
+  transform: translateY(-100%);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.mobile-menu.open { transform: translateY(0); pointer-events: auto; }
+.mobile-menu a {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem; color: var(--forest);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--fern); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 7rem 5% 4rem;
+  background: linear-gradient(160deg, var(--parchment) 55%, var(--fog) 100%);
+  position: relative; overflow: hidden;
+  gap: 3rem;
+}
+
+/* Organic blob background shapes */
+.hero-blob-1 {
+  position: absolute; top: -80px; right: -60px;
+  width: 520px; height: 520px;
+  background: radial-gradient(ellipse, rgba(122,170,138,0.18) 0%, transparent 70%);
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  animation: morph 12s ease-in-out infinite;
+}
+.hero-blob-2 {
+  position: absolute; bottom: -100px; left: 30%;
+  width: 400px; height: 400px;
+  background: radial-gradient(ellipse, rgba(200,169,110,0.12) 0%, transparent 70%);
+  border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
+  animation: morph 16s ease-in-out infinite reverse;
+}
+@keyframes morph {
+  0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+  50% { border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%; }
+}
+
+.hero-left { position: relative; z-index: 1; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--fog);
+  border: 1px solid rgba(47,97,71,0.2);
+  color: var(--moss); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  padding: 0.4rem 0.9rem; border-radius: 100px;
+  margin-bottom: 1.6rem;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px;
+  background: var(--fern); border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--forest);
+  margin-bottom: 1.4rem;
+}
+.hero h1 .italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--fern);
+}
+.hero h1 .gold { color: var(--gold); }
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 2.2rem;
+  max-width: 420px;
+  font-weight: 400;
+}
+
+.hero-btns {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.btn-large {
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--white); text-decoration: none;
+  padding: 0.95rem 2.2rem;
+  background: var(--forest);
+  border-radius: 100px;
+  transition: all 0.25s;
+  letter-spacing: 0.1px;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+}
+.btn-large:hover { background: var(--moss); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(13,33,23,0.25); }
+.btn-large svg { transition: transform 0.25s; }
+.btn-large:hover svg { transform: translateX(3px); }
+
+.btn-text {
+  font-size: 0.92rem; font-weight: 500;
+  color: var(--moss); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-text:hover { color: var(--fern); border-bottom-color: var(--fern); }
+
+.hero-trust {
+  margin-top: 2.8rem;
+  display: flex; align-items: center; gap: 1rem;
+  font-size: 0.82rem; color: var(--muted);
+}
+.trust-avatars { display: flex; }
+.trust-avatars span {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--parchment);
+  margin-left: -8px;
+  font-size: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; color: var(--white);
+}
+.trust-avatars span:first-child { margin-left: 0; background: #6b8f71; }
+.trust-avatars span:nth-child(2) { background: #4a7c59; }
+.trust-avatars span:nth-child(3) { background: #357a58; }
+.trust-avatars span:nth-child(4) { background: #2d6147; }
+
+/* Hero right — editorial photo grid */
+.hero-right {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+.hero-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hero-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.13); }
+.hero-card-img {
+  width: 100%; aspect-ratio: 4/3;
+  background: var(--fog);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-card-img svg { width: 60%; height: 60%; opacity: 0.4; }
+
+/* Produce color accents per card */
+.card-veg .hero-card-img { background: linear-gradient(135deg, #d4edda, #b8ddc3); }
+.card-fruit .hero-card-img { background: linear-gradient(135deg, #fde8d8, #f5c5a3); }
+.card-herbs .hero-card-img { background: linear-gradient(135deg, #d8ecd8, #a8cfb0); }
+.card-grain .hero-card-img { background: linear-gradient(135deg, #f5e8d0, #e8d0a0); }
+
+.hero-card-body { padding: 1rem 1.1rem 1.1rem; }
+.hero-card-tag {
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--fern); margin-bottom: 0.25rem;
+  display: block;
+}
+.hero-card-name {
+  font-family: 'Fraunces', serif;
+  font-size: 0.95rem; font-weight: 400;
+  color: var(--forest);
+}
+.hero-card-meta {
+  margin-top: 0.3rem;
+  font-size: 0.75rem; color: var(--muted);
+}
+
+/* Floating stat */
+.hero-float-stat {
+  position: absolute; bottom: -10px; left: -20px;
+  background: var(--forest);
+  color: var(--white);
+  border-radius: 14px;
+  padding: 0.8rem 1.2rem;
+  box-shadow: 0 8px 30px rgba(13,33,23,0.3);
+  z-index: 2;
+  min-width: 140px;
+}
+.hero-float-stat .num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem; line-height: 1;
+  color: var(--gold);
+}
+.hero-float-stat .label {
+  font-size: 0.75rem; color: rgba(255,255,255,0.6);
+  margin-top: 0.2rem;
+}
+
+.hero-float-badge {
+  position: absolute; top: 10px; right: -15px;
+  background: var(--gold);
+  color: var(--forest);
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  font-size: 0.78rem; font-weight: 600;
+  box-shadow: 0 4px 16px rgba(200,169,110,0.4);
+  z-index: 2;
+  white-space: nowrap;
+}
+
+/* ─── TICKER ─── */
+.ticker-bar {
+  background: var(--forest);
+  padding: 0.85rem 0;
+  overflow: hidden;
+}
+.ticker-track {
+  display: flex; gap: 3rem;
+  animation: ticker 22s linear infinite;
+  width: max-content;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-item {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  white-space: nowrap;
+}
+.ticker-item .dot {
+  width: 4px; height: 4px;
+  background: var(--gold); border-radius: 50%;
+}
+
+/* ─── FEATURES ─── */
+.features {
+  padding: 7rem 5%;
+  background: var(--white);
+}
+.section-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+.section-eyebrow {
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--fern); margin-bottom: 0.7rem;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: var(--forest);
+}
+.section-title em {
+  font-style: italic;
+  color: var(--fern);
+}
+.section-desc {
+  font-size: 1rem; color: var(--muted);
+  line-height: 1.7; max-width: 380px;
+  align-self: end;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.2rem;
+}
+.feature-card {
+  background: var(--parchment);
+  border-radius: var(--radius);
+  padding: 2rem 2.2rem;
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(122,170,138,0.1));
+  opacity: 0; transition: opacity 0.3s;
+}
+.feature-card:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(0,0,0,0.07); }
+.feature-card:hover::before { opacity: 1; }
+
+.feature-card.large {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  background: var(--forest);
+  color: var(--white);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 2.5rem;
+  min-height: 340px;
+}
+.feature-card.large::before {
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.3));
+  opacity: 1;
+}
+.feature-card.large .feature-icon-large {
+  width: 100%; flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.feature-card.large h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem; font-weight: 300; letter-spacing: -0.5px;
+  color: var(--white); margin-bottom: 0.5rem;
+}
+.feature-card.large p { font-size: 0.875rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+.feature-icon {
+  width: 44px; height: 44px;
+  background: var(--fog);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.3rem;
+}
+.feature-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem; font-weight: 400;
+  color: var(--forest); margin-bottom: 0.5rem;
+}
+.feature-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+.feature-stat {
+  background: var(--fog);
+  border-radius: var(--radius);
+  padding: 2rem 2.2rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.feature-stat .big-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3rem; line-height: 1;
+  color: var(--forest);
+}
+.feature-stat .big-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+
+/* ─── PRODUCTS ─── */
+.products {
+  padding: 7rem 5%;
+  background: var(--parchment);
+}
+.products-intro {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.product-card {
+  background: var(--white);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 16px 50px rgba(0,0,0,0.1); }
+
+.product-card.featured {
+  background: var(--forest);
+  color: var(--white);
+  transform: scale(1.03);
+  box-shadow: 0 20px 60px rgba(13,33,23,0.25);
+}
+.product-card.featured:hover { transform: scale(1.03) translateY(-5px); }
+
+.product-visual {
+  height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.card-essentials .product-visual { background: linear-gradient(135deg, #c8e6c9, #a5d6a7); }
+.card-harvest   .product-visual { background: linear-gradient(135deg, #0d2117, #1e4030); }
+.card-smoothie  .product-visual { background: linear-gradient(135deg, #ffe0b2, #ffcc80); }
+
+.product-visual-inner {
+  width: 90px; height: 90px;
+  display: flex; align-items: center; justify-content: center;
+}
+.product-visual-inner svg { width: 100%; height: 100%; }
+
+.product-badge {
+  position: absolute; top: 14px; right: 14px;
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 0.3rem 0.7rem; border-radius: 100px;
+}
+.badge-popular { background: var(--gold); color: var(--forest); }
+.badge-value   { background: var(--fern); color: var(--white); }
+.badge-new     { background: var(--rust); color: var(--white); }
+
+.product-body { padding: 1.6rem 1.8rem 1.8rem; flex: 1; display: flex; flex-direction: column; }
+.product-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem; font-weight: 400; letter-spacing: -0.3px;
+  color: var(--forest); margin-bottom: 0.5rem;
+}
+.product-card.featured .product-name { color: var(--white); }
+.product-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.product-card.featured .product-desc { color: rgba(255,255,255,0.6); }
+
+.product-footer {
+  margin-top: 1.4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.product-card.featured .product-footer { border-top-color: rgba(255,255,255,0.1); }
+
+.product-price {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem; color: var(--forest);
+}
+.product-card.featured .product-price { color: var(--gold); }
+.product-period { font-size: 0.78rem; color: var(--muted); }
+.product-card.featured .product-period { color: rgba(255,255,255,0.5); }
+
+.btn-card {
+  font-size: 0.82rem; font-weight: 600;
+  padding: 0.55rem 1.2rem; border-radius: 100px;
+  text-decoration: none; transition: all 0.2s;
+  background: var(--fog); color: var(--forest);
+}
+.btn-card:hover { background: var(--fern); color: var(--white); }
+.product-card.featured .btn-card {
+  background: var(--gold); color: var(--forest);
+}
+.product-card.featured .btn-card:hover { background: var(--white); }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials {
+  padding: 7rem 5%;
+  background: var(--fog);
+  overflow: hidden;
+}
+.testimonials-header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; margin-bottom: 3rem;
+}
+.testimonial-scroll {
+  display: flex; gap: 1.5rem;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; padding-bottom: 1rem;
+  cursor: grab;
+}
+.testimonial-scroll:active { cursor: grabbing; }
+.testimonial-scroll::-webkit-scrollbar { display: none; }
+
+.testimonial-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2rem 2.2rem;
+  min-width: 320px; max-width: 320px;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 0.2s;
+}
+.testimonial-card:hover { transform: translateY(-3px); }
+.testimonial-stars {
+  display: flex; gap: 3px; margin-bottom: 1rem;
+}
+.star {
+  width: 14px; height: 14px;
+  fill: var(--gold);
+}
+.testimonial-quote {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem; font-weight: 300;
+  font-style: italic;
+  color: var(--forest); line-height: 1.65;
+  margin-bottom: 1.4rem;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.author-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: var(--white);
+}
+.author-name { font-size: 0.88rem; font-weight: 600; color: var(--forest); }
+.author-detail { font-size: 0.76rem; color: var(--muted); }
+
+/* ─── HOW IT WORKS ─── */
+.how-it-works {
+  padding: 7rem 5%;
+  background: var(--white);
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 28px; left: calc(12.5% + 20px); right: calc(12.5% + 20px);
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--sage) 0, var(--sage) 8px, transparent 8px, transparent 16px);
+}
+.step {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 0 1rem;
+  position: relative;
+}
+.step-num {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  background: var(--parchment); border: 2px solid var(--fog);
+  color: var(--forest); margin-bottom: 1.4rem;
+  transition: all 0.3s;
+  position: relative; z-index: 1;
+}
+.step:hover .step-num {
+  background: var(--forest); color: var(--gold);
+  border-color: var(--forest);
+}
+.step h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem; font-weight: 400;
+  color: var(--forest); margin-bottom: 0.5rem;
+}
+.step p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+/* ─── CTA BAND ─── */
+.cta-band {
+  padding: 7rem 5%;
+  background: var(--forest);
+  position: relative; overflow: hidden;
+}
+.cta-band::before {
+  content: '';
+  position: absolute; top: -100px; left: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(ellipse, rgba(122,170,138,0.12) 0%, transparent 60%);
+}
+.cta-band::after {
+  content: '';
+  position: absolute; bottom: -80px; right: -80px;
+  width: 450px; height: 450px;
+  background: radial-gradient(ellipse, rgba(200,169,110,0.1) 0%, transparent 60%);
+}
+.cta-inner {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 4rem;
+}
+.cta-inner h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300; letter-spacing: -1.5px;
+  line-height: 1.1; color: var(--white);
+}
+.cta-inner h2 em { font-style: italic; color: var(--gold); }
+
+.cta-form-side {}
+.cta-tagline { font-size: 0.9rem; color: rgba(255,255,255,0.55); margin-bottom: 1.5rem; line-height: 1.6; }
+
+.email-form {
+  display: flex; gap: 0; border-radius: 12px; overflow: hidden;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.07);
+  transition: border-color 0.3s;
+}
+.email-form:focus-within { border-color: var(--gold); }
+.email-input {
+  flex: 1; padding: 1rem 1.2rem;
+  background: transparent; border: none; outline: none;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.9rem; color: var(--white);
+}
+.email-input::placeholder { color: rgba(255,255,255,0.35); }
+.email-btn {
+  padding: 0 1.4rem;
+  background: var(--gold); border: none;
+  color: var(--forest); font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: background 0.2s;
+  white-space: nowrap;
+}
+.email-btn:hover { background: #dbbf7e; }
+.form-note { font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-top: 0.8rem; }
+
+.cta-stats {
+  display: flex; gap: 2.5rem; margin-top: 2.5rem;
+}
+.cta-stat .n {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem; color: var(--white); display: block;
+}
+.cta-stat .l { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  padding: 4rem 5% 2.5rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 2rem;
+}
+.footer-brand .logo-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem; color: var(--white); margin-bottom: 0.8rem;
+}
+.footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 240px; }
+.footer-col h4 {
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 0.6rem; }
+.footer-col a {
+  font-size: 0.88rem; color: rgba(255,255,255,0.65);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.78rem; color: rgba(255,255,255,0.3);
+}
+.footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+.footer-credit { color: var(--sage); }
+
+/* ─── ANIMATIONS ─── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; padding-bottom: 6rem; }
+  .hero-right { display: none; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .feature-card.large { grid-row: 1; }
+  .steps-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .steps-grid::before { display: none; }
+  .cta-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 5%; }
+  .nav-center, .nav-actions .btn-ghost { display: none; }
+  .hamburger { display: flex; }
+  .section-header { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: 1fr; }
+  .product-card.featured { transform: none; }
+  .features-grid { grid-template-columns: 1fr; }
+  .feature-card.large { min-height: 260px; }
+  .testimonials-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .products-intro { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="closeMobile()">Why Us</a>
+  <a href="#products" onclick="closeMobile()">Products</a>
+  <a href="#how" onclick="closeMobile()">How it Works</a>
+  <a href="#contact" onclick="closeMobile()">Get Started</a>
+</div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C6.5 2 3 7 3 12c0 3.5 2 6.5 5 8"/>
+        <path d="M12 2c5.5 0 9 5 9 10 0 3.5-2 6.5-5 8"/>
+        <path d="M12 22V10"/>
+        <path d="M7 14l5-4 5 4"/>
+      </svg>
+    </div>
+    GreenLeaf Organics
+  </a>
+  <ul class="nav-center">
+    <li><a href="#features">Why Us</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#" class="btn-ghost">Log in</a>
+    <a href="#contact" class="btn-pill">Start Your Box</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Now delivering to 47 neighborhoods
+    </div>
+    <h1>
+      Farm&#8209;fresh<br>
+      <span class="italic">organics,</span><br>
+      delivered weekly.
+    </h1>
+    <p class="hero-sub">
+      Straight from 30+ certified local farms to your kitchen in under 48 hours. No pesticides, no cold storage chains — just honest produce at honest prices.
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-large">
+        Build Your Box
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a href="#how" class="btn-text">
+        How it works
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-avatars">
+        <span>SR</span><span>MK</span><span>PL</span><span>JW</span>
+      </div>
+      <span>Joined by <strong>532 families</strong> this season</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-float-stat">
+      <div class="num">48h</div>
+      <div class="label">Farm to your door</div>
+    </div>
+    <div class="hero-float-badge">Certified Organic</div>
+
+    <div class="hero-card card-veg">
+      <div class="hero-card-img">
+        <svg viewBox="0 0 100 100" fill="none">
+          <ellipse cx="50" cy="65" rx="28" ry="18" fill="#2f6147" opacity="0.3"/>
+          <path d="M50 75 C50 75 30 55 35 35 C40 20 60 20 65 35 C70 50 50 75 50 75Z" fill="#2f6147" opacity="0.6"/>
+          <path d="M50 75 L50 45" stroke="#1e4030" stroke-width="2" opacity="0.5"/>
+          <path d="M50 60 C45 52 38 48 35 44" stroke="#1e4030" stroke-width="1.5" opacity="0.4"/>
+          <path d="M50 53 C55 45 62 41 65 37" stroke="#1e4030" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="hero-card-body">
+        <span class="hero-card-tag">Seasonal</span>
+        <div class="hero-card-name">Spring Greens Mix</div>
+        <div class="hero-card-meta">Harvested this morning</div>
+      </div>
+    </div>
+
+    <div class="hero-card card-fruit">
+      <div class="hero-card-img">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="45" cy="58" r="20" fill="#c85c38" opacity="0.55"/>
+          <circle cx="62" cy="55" r="16" fill="#e07050" opacity="0.5"/>
+          <path d="M53 35 C55 20 65 18 68 22" stroke="#2f6147" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="55" cy="20" rx="8" ry="6" fill="#2f6147" opacity="0.5" transform="rotate(-20 55 20)"/>
+        </svg>
+      </div>
+      <div class="hero-card-body">
+        <span class="hero-card-tag">Peak Season</span>
+        <div class="hero-card-name">Heirloom Tomatoes</div>
+        <div class="hero-card-meta">Ripe &amp; ready to eat</div>
+      </div>
+    </div>
+
+    <div class="hero-card card-herbs">
+      <div class="hero-card-img">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 80 L50 40" stroke="#2f6147" stroke-width="2.5" opacity="0.5"/>
+          <ellipse cx="42" cy="55" rx="12" ry="8" fill="#5c9e6e" opacity="0.5" transform="rotate(-30 42 55)"/>
+          <ellipse cx="58" cy="48" rx="11" ry="7" fill="#4a8a5c" opacity="0.5" transform="rotate(25 58 48)"/>
+          <ellipse cx="46" cy="41" rx="10" ry="7" fill="#5c9e6e" opacity="0.6" transform="rotate(-10 46 41)"/>
+          <ellipse cx="54" cy="35" rx="9" ry="6" fill="#3d7a52" opacity="0.5" transform="rotate(15 54 35)"/>
+        </svg>
+      </div>
+      <div class="hero-card-body">
+        <span class="hero-card-tag">Fresh Cut</span>
+        <div class="hero-card-name">Garden Herb Bundle</div>
+        <div class="hero-card-meta">Basil, thyme, rosemary</div>
+      </div>
+    </div>
+
+    <div class="hero-card card-grain">
+      <div class="hero-card-img">
+        <svg viewBox="0 0 100 100" fill="none">
+          <rect x="30" y="45" width="40" height="30" rx="5" fill="#c8a96e" opacity="0.4"/>
+          <rect x="35" y="35" width="30" height="15" rx="4" fill="#d4b87a" opacity="0.5"/>
+          <path d="M40 35 C40 25 45 20 50 18 C55 20 60 25 60 35" fill="#c8a96e" opacity="0.4"/>
+          <line x1="42" y1="48" x2="58" y2="48" stroke="#a08858" stroke-width="1.5" opacity="0.5"/>
+          <line x1="42" y1="54" x2="58" y2="54" stroke="#a08858" stroke-width="1.5" opacity="0.5"/>
+          <line x1="42" y1="60" x2="58" y2="60" stroke="#a08858" stroke-width="1.5" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="hero-card-body">
+        <span class="hero-card-tag">Artisan</span>
+        <div class="hero-card-name">Sourdough Loaf</div>
+        <div class="hero-card-meta">Stone-milled wheat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-bar">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item"><span class="dot"></span>100% Certified Organic</span>
+    <span class="ticker-item"><span class="dot"></span>48-Hour Farm to Door</span>
+    <span class="ticker-item"><span class="dot"></span>Zero-Waste Packaging</span>
+    <span class="ticker-item"><span class="dot"></span>30+ Local Partner Farms</span>
+    <span class="ticker-item"><span class="dot"></span>Cancel Any Time</span>
+    <span class="ticker-item"><span class="dot"></span>Seasonal &amp; Rotating Selection</span>
+    <span class="ticker-item"><span class="dot"></span>Family-Run Since 2019</span>
+    <span class="ticker-item"><span class="dot"></span>100% Certified Organic</span>
+    <span class="ticker-item"><span class="dot"></span>48-Hour Farm to Door</span>
+    <span class="ticker-item"><span class="dot"></span>Zero-Waste Packaging</span>
+    <span class="ticker-item"><span class="dot"></span>30+ Local Partner Farms</span>
+    <span class="ticker-item"><span class="dot"></span>Cancel Any Time</span>
+    <span class="ticker-item"><span class="dot"></span>Seasonal &amp; Rotating Selection</span>
+    <span class="ticker-item"><span class="dot"></span>Family-Run Since 2019</span>
+  </div>
+</div>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-eyebrow">Why GreenLeaf</p>
+      <h2 class="section-title">Good for you.<br><em>Better for the planet.</em></h2>
+    </div>
+    <p class="section-desc">Every choice we make — from the farms we partner with to the packaging we use — is designed to be as gentle on the earth as possible.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card large reveal">
+      <div class="feature-icon-large">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="35" fill="rgba(122,170,138,0.15)"/>
+          <path d="M50 80 C50 80 22 60 22 40 C22 25 35 15 50 20 C65 15 78 25 78 40 C78 60 50 80 50 80Z" fill="rgba(122,170,138,0.35)"/>
+          <path d="M50 80 L50 40" stroke="rgba(168,197,160,0.6)" stroke-width="2"/>
+          <path d="M50 65 C40 55 30 52 25 48" stroke="rgba(168,197,160,0.5)" stroke-width="1.5"/>
+          <path d="M50 55 C60 45 70 42 75 38" stroke="rgba(168,197,160,0.5)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Certified &amp; Verified Organic</h3>
+      <p>Every farm in our network holds active USDA Organic certification. We visit each one annually — no shortcuts, no greenwashing.</p>
+    </div>
+
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f6147" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13" rx="2"/>
+          <path d="M16 8h4l3 3v5h-7V8z"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/>
+          <circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      <h3>Weekly Delivery</h3>
+      <p>Pick your day, pick your box size. We show up every week, rain or shine.</p>
+    </div>
+
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f6147" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <h3>Direct from Farmers</h3>
+      <p>No brokers, no cold chain warehouses. Your food goes from soil to your table in under 48 hours.</p>
+    </div>
+
+    <div class="feature-stat reveal reveal-delay-1">
+      <div class="big-num">30+</div>
+      <div class="big-label">Local farm partners across the region</div>
+    </div>
+
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f6147" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+      </div>
+      <h3>Zero Waste Packaging</h3>
+      <p>All packaging is compostable or returnable. We pick up empties with every delivery.</p>
+    </div>
+
+    <div class="feature-stat reveal reveal-delay-3">
+      <div class="big-num">97%</div>
+      <div class="big-label">Customer satisfaction score, Spring 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <div class="products-intro reveal">
+    <div>
+      <p class="section-eyebrow">Our Boxes</p>
+      <h2 class="section-title">Pick your <em>perfect box</em></h2>
+    </div>
+    <p class="section-desc">Every box changes week to week based on what's at peak season. No two deliveries are ever the same.</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card card-essentials reveal reveal-delay-1">
+      <div class="product-visual">
+        <div class="product-visual-inner">
+          <svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="68" rx="30" ry="16" fill="rgba(47,97,71,0.2)"/>
+            <path d="M50 78 C50 78 28 60 30 40 C32 24 48 18 50 22 C52 18 68 24 70 40 C72 60 50 78 50 78Z" fill="rgba(47,97,71,0.55)"/>
+            <path d="M50 78 L50 45" stroke="rgba(30,64,48,0.6)" stroke-width="2"/>
+          </svg>
+        </div>
+        <span class="product-badge badge-popular">Most Popular</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Veggie Essentials</div>
+        <p class="product-desc">A curated mix of 6–8 seasonal vegetables for a household of 2–3. Includes prep cards and recipe ideas each week.</p>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">$28</div>
+            <div class="product-period">per week</div>
+          </div>
+          <a href="#contact" class="btn-card">Select Box</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card card-harvest featured reveal reveal-delay-2">
+      <div class="product-visual">
+        <div class="product-visual-inner">
+          <svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="70" rx="34" ry="18" fill="rgba(122,170,138,0.15)"/>
+            <path d="M35 65 L30 45 L50 25 L70 45 L65 65 Z" fill="rgba(122,170,138,0.3)"/>
+            <circle cx="42" cy="52" r="9" fill="rgba(200,169,110,0.5)"/>
+            <circle cx="58" cy="55" r="8" fill="rgba(122,170,138,0.5)"/>
+            <circle cx="50" cy="43" r="7" fill="rgba(184,92,56,0.5)"/>
+          </svg>
+        </div>
+        <span class="product-badge badge-value">Best Value</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Family Harvest</div>
+        <p class="product-desc">Our biggest box — fruits, vegetables, herbs, and a sourdough loaf. Feeds a family of 4+ and includes a weekly meal plan.</p>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">$48</div>
+            <div class="product-period">per week</div>
+          </div>
+          <a href="#contact" class="btn-card">Select Box</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card card-smoothie reveal reveal-delay-3">
+      <div class="product-visual">
+        <div class="product-visual-inner">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M35 30 L65 30 L58 75 Q56 82 50 82 Q44 82 42 75 Z" fill="rgba(184,92,56,0.3)"/>
+            <ellipse cx="50" cy="30" rx="15" ry="6" fill="rgba(200,169,110,0.5)"/>
+            <circle cx="44" cy="50" r="6" fill="rgba(47,97,71,0.4)"/>
+            <circle cx="56" cy="58" r="5" fill="rgba(184,92,56,0.5)"/>
+            <circle cx="48" cy="64" r="4" fill="rgba(200,169,110,0.5)"/>
+          </svg>
+        </div>
+        <span class="product-badge badge-new">New</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Smoothie Pack</div>
+        <p class="product-desc">Pre-portioned and labeled packs of fruits and greens. Just blend, no prep needed. Healthy mornings with zero effort.</p>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">$22</div>
+            <div class="product-period">per week</div>
+          </div>
+          <a href="#contact" class="btn-card">Select Box</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="testimonials-header reveal">
+    <div>
+      <p class="section-eyebrow">What People Say</p>
+      <h2 class="section-title">Loved by <em>real families</em></h2>
+    </div>
+    <a href="#contact" class="btn-text" style="white-space:nowrap">
+      Read all reviews
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="testimonial-scroll" id="testimonialScroll">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testimonial-quote">"We've been subscribers for 14 months now. My kids actually ask what's in this week's box — that says everything."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#4a7c59">SR</div>
+        <div>
+          <div class="author-name">Sofia Ramos</div>
+          <div class="author-detail">Family Harvest subscriber · Portland</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testimonial-quote">"I compared prices with the organic section at two supermarkets. GreenLeaf is actually cheaper, and the quality isn't even close."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#357a58">MK</div>
+        <div>
+          <div class="author-name">Marcus Keeling</div>
+          <div class="author-detail">Veggie Essentials · Seattle</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testimonial-quote">"The Smoothie Pack has replaced my grocery runs entirely. Everything is portioned and labeled — I blend and go, every morning."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#2d6147">PL</div>
+        <div>
+          <div class="author-name">Priya Lakkireddy</div>
+          <div class="author-detail">Smoothie Pack subscriber · Oakland</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testimonial-quote">"Switched from another service last fall. Night and day difference — the produce actually lasts, and the packaging is genuinely zero-waste."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#6b8f71">JW</div>
+        <div>
+          <div class="author-name">James Wu</div>
+          <div class="author-detail">Family Harvest · San Francisco</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testimonial-quote">"I'm a chef and I've started sourcing restaurant specials through GreenLeaf. The heirloom varieties I get here simply aren't available at wholesale."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#5c7a5c">AC</div>
+        <div>
+          <div class="author-name">Amara Chen</div>
+          <div class="author-detail">Professional Chef · Berkeley</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it Works -->
+<section class="how-it-works" id="how">
+  <div class="reveal">
+    <p class="section-eyebrow">The Process</p>
+    <h2 class="section-title">From farm to fork<br><em>in four steps</em></h2>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">1</div>
+      <h3>Choose Your Box</h3>
+      <p>Pick the size and frequency that fits your household. Pause or cancel any time — no contracts.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">2</div>
+      <h3>Farms Get Your Order</h3>
+      <p>Your order goes directly to our partner farms the night before harvest. Nothing is pre-picked or stored.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num">3</div>
+      <h3>Harvested Fresh</h3>
+      <p>Farmers harvest to order on your delivery morning, then pack directly into our compostable boxes.</p>
+    </div>
+    <div class="step reveal reveal-delay-4">
+      <div class="step-num">4</div>
+      <h3>Delivered to Your Door</h3>
+      <p>Your box arrives chilled and ready. We collect any returnable packaging from the previous delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="contact">
+  <div class="cta-inner">
+    <div>
+      <h2>Ready to eat<br><em>better?</em></h2>
+      <div class="cta-stats">
+        <div class="cta-stat"><span class="n">532</span><span class="l">Active subscribers</span></div>
+        <div class="cta-stat"><span class="n">48h</span><span class="l">Average delivery time</span></div>
+        <div class="cta-stat"><span class="n">97%</span><span class="l">Would recommend</span></div>
+      </div>
+    </div>
+    <div class="cta-form-side">
+      <p class="cta-tagline">Join 500+ families already getting the freshest organic produce delivered every week. Enter your email to get started — your first box ships this week.</p>
+      <form class="email-form" onsubmit="handleSubmit(event)">
+        <input class="email-input" type="email" placeholder="your@email.com" required id="emailInput">
+        <button class="email-btn" type="submit">Get Started</button>
+      </form>
+      <p class="form-note" id="formNote">No commitment. Cancel any time. First week free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-text">GreenLeaf Organics</div>
+      <p>Farm-fresh organic produce delivered weekly to homes across the Pacific Northwest. Honest food, honest farming.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Boxes</h4>
+      <ul>
+        <li><a href="#products">Veggie Essentials</a></li>
+        <li><a href="#products">Family Harvest</a></li>
+        <li><a href="#products">Smoothie Pack</a></li>
+        <li><a href="#products">Custom Box</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Partner Farms</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Delivery Info</a></li>
+        <li><a href="#">Manage Subscription</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 GreenLeaf Organics. All rights reserved.</span>
+    <span>Built by <span class="footer-credit">Kiara Fernandes</span></span>
+    <span><a href="#">Privacy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Testimonial drag-scroll
+const scroll = document.getElementById('testimonialScroll');
+let isDragging = false, startX = 0, scrollLeft = 0;
+
+scroll.addEventListener('mousedown', e => {
+  isDragging = true;
+  startX = e.pageX - scroll.offsetLeft;
+  scrollLeft = scroll.scrollLeft;
+});
+scroll.addEventListener('mouseleave', () => isDragging = false);
+scroll.addEventListener('mouseup', () => isDragging = false);
+scroll.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  e.preventDefault();
+  const x = e.pageX - scroll.offsetLeft;
+  scroll.scrollLeft = scrollLeft - (x - startX) * 1.4;
+});
+
+// Email form
+function handleSubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById('emailInput');
+  const note = document.getElementById('formNote');
+  const btn = e.target.querySelector('button');
+
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.textContent = 'You\'re in!';
+    btn.style.background = '#7aaa8a';
+    input.value = '';
+    note.textContent = 'Check your inbox — your welcome email is on its way.';
+    note.style.color = 'rgba(168,197,160,0.8)';
+    setTimeout(() => {
+      btn.textContent = 'Get Started';
+      btn.disabled = false;
+      btn.style.background = '';
+      note.textContent = 'No commitment. Cancel any time. First week free.';
+      note.style.color = '';
+    }, 4000);
+  }, 1200);
+}
+
+// Stagger hero card entrance
+document.querySelectorAll('.hero-card').forEach((card, i) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(20px)';
+  card.style.transition = `opacity 0.6s ease ${0.3 + i * 0.12}s, transform 0.6s ease ${0.3 + i * 0.12}s`;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    });
+  });
+});
+</script>
+</body>
+</html>
